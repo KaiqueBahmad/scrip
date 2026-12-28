@@ -44,6 +44,7 @@ services:
       SCRIP_PIX_RECEIVER_NAME: SCRIP
       SCRIP_PIX_RECEIVER_CITY: SAO PAULO
       API_BASE_URL: http://localhost:8081  # public URL as reached from the browser
+      # BASE_PATH: /scrip/                 # only behind a proxy that serves the panel under a path prefix
     volumes:
       - scrip-data:/app/backend/data
 
@@ -51,7 +52,7 @@ volumes:
   scrip-data:
 ```
 
-`docker compose up -d`. `API_BASE_URL` is injected at container start (no rebuild needed). To build from source: `docker compose up -d --build` using the repo's `docker-compose.yml`.
+`docker compose up -d`. `API_BASE_URL` and `BASE_PATH` are injected at container start (no rebuild needed). `BASE_PATH` is for serving the panel under a path prefix behind a reverse proxy that strips it (e.g. `/scrip/` → the container's `/`); it defaults to `/`. To build from source: `docker compose up -d --build` using the repo's `docker-compose.yml`.
 
 ## Setup
 

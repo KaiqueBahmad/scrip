@@ -468,7 +468,7 @@ export function Documentation() {
             <ArrowLeft className="size-4" /> {t('documentation.backToPanel')}
           </Link>
           <a
-            href="/llms.txt"
+            href="llms.txt"
             target="_blank"
             rel="noreferrer"
             className="inline-flex items-center gap-1.5 text-sm text-[var(--text-muted)] hover:text-[var(--text)]"

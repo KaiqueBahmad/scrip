@@ -7,7 +7,9 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '');
 
   return {
-    base: '/',
+    // Relative asset URLs, resolved against the page's <base href>: the same build serves at / or under
+    // a path prefix (BASE_PATH), with nothing rebuilt.
+    base: './',
     plugins: [react(), tailwindcss()],
     server: {
       // No proxy: the browser calls VITE_API_BASE_URL directly, dev and prod alike.

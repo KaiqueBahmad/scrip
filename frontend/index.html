@@ -5,10 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex, nofollow" />
     <title>Scrip</title>
+    <!-- Where the panel is served; docker-entrypoint.sh rewrites it from BASE_PATH. Every asset URL is
+         relative, so they all follow it. -->
+    <base href="/" />
   </head>
   <body>
     <div id="root"></div>
-    <script src="/env-config.js"></script>
+    <script src="env-config.js"></script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

@@ -13,4 +13,13 @@ window.__SCRIP_CONFIG__ = {
 };
 EOF
 
+# BASE_PATH: the path the panel is served under, when a proxy puts it behind a prefix (e.g. /scrip/).
+# Normalized to start and end with "/"; the proxy strips the prefix before reaching this nginx.
+base_path="/${BASE_PATH:-}/"
+base_path=$(printf '%s' "$base_path" | sed 's#//*#/#g')
+case "$base_path" in
+  *[!A-Za-z0-9/._~-]*) echo "BASE_PATH has characters other than letters, digits and / . _ ~ -: $BASE_PATH" >&2; exit 1 ;;
+esac
+sed -i "s#<base href=\"[^\"]*\"#<base href=\"$base_path\"#" /usr/share/nginx/html/index.html
+
 exec "$@"
